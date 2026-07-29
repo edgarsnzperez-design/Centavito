@@ -1,0 +1,324 @@
+/* ─────────────────────────────────────────────────────────────────────
+   Armazón de la app.
+
+   El diseño original vive dentro de un marco de iPhone de 402×874, así que
+   asume un contexto de posicionamiento propio y una barra de estado falsa
+   de 62px. Aquí se traduce a un navegador real:
+
+     · en el teléfono, la app ocupa toda la pantalla y respeta las safe areas
+     · en el escritorio, se centra una columna de 402px sobre el fondo crema,
+       igual que se presenta en el documento de diseño
+
+   Todo lo demás (color, tipografía, radios, sombras) sale de tokens.css.
+   ───────────────────────────────────────────────────────────────────── */
+
+:root {
+  --ancho-app: 402px;
+  --alto-barra: 88px;
+  --seguro-arriba: env(safe-area-inset-top, 0px);
+  --seguro-abajo: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body {
+  height: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background: var(--color-bg);
+  /* Evita que iOS agrande el texto al girar el teléfono */
+  -webkit-text-size-adjust: 100%;
+}
+
+#raiz {
+  min-height: 100dvh;
+}
+
+/* ── Columna de la app ────────────────────────────────────────────────── */
+
+.app {
+  position: relative;
+  width: 100%;
+  max-width: var(--ancho-app);
+  margin: 0 auto;
+  min-height: 100dvh;
+  background: var(--color-bg);
+}
+
+/* En pantallas anchas se marca el borde de la columna para que se lea como
+   el dispositivo del video, sin llegar a dibujar un marco de teléfono. */
+@media (min-width: 460px) {
+  body {
+    background: var(--color-neutral-200);
+  }
+  .app {
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* ── Pantalla ─────────────────────────────────────────────────────────── */
+
+/* Reproduce el `padding:62px 18px 104px` del diseño: los 62px eran la barra
+   de estado simulada, aquí es la safe area real más el mismo aire. */
+.pantalla {
+  min-height: 100dvh;
+  padding: calc(var(--seguro-arriba) + 18px) 18px
+    calc(var(--alto-barra) + var(--seguro-abajo) + 16px);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+/* Pantallas sin barra de pestañas (hojas modales, entrar) */
+.pantalla--suelta {
+  padding-bottom: calc(var(--seguro-abajo) + 24px);
+}
+
+.pantalla__titulo {
+  font-family: var(--font-heading);
+  font-size: 25px;
+  line-height: 1.12;
+}
+
+/* ── Barra de pestañas ────────────────────────────────────────────────── */
+
+.barra {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--ancho-app);
+  height: calc(var(--alto-barra) + var(--seguro-abajo));
+  padding: 10px 22px var(--seguro-abajo);
+  background: rgba(249, 244, 237, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--color-divider);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  z-index: 20;
+}
+
+.barra__opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 56px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--color-neutral-600);
+  font-family: var(--font-body);
+}
+
+.barra__opcion svg {
+  stroke: var(--color-neutral-600);
+}
+
+.barra__opcion span {
+  font-size: 10px;
+}
+
+.barra__opcion[aria-current='page'] svg {
+  stroke: var(--color-accent);
+}
+
+.barra__opcion[aria-current='page'] span {
+  font-weight: 700;
+  color: var(--color-accent-700);
+}
+
+/* Botón central de registrar movimiento */
+.barra__centro {
+  width: 56px;
+  display: flex;
+  justify-content: center;
+}
+
+.barra__fab {
+  width: 54px;
+  height: 54px;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -16px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.barra__fab:hover {
+  background: var(--color-accent-600);
+}
+
+.barra__fab:active {
+  background: var(--color-accent-700);
+  transform: scale(0.96);
+}
+
+/* ── Utilidades compartidas ───────────────────────────────────────────── */
+
+/* El diseño usa botones que en realidad son divs; aquí se usan <button> de
+   verdad por accesibilidad, así que hay que devolverles la apariencia. */
+.limpio {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.pila {
+  display: flex;
+  flex-direction: column;
+}
+
+.rotulo {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--color-neutral-600);
+}
+
+.tarjeta-lisa {
+  background: var(--color-neutral-100);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* La última fila de una lista dentro de una tarjeta no lleva separador */
+.lista > *:last-child {
+  border-bottom: 0 !important;
+}
+
+.icono-buscar {
+  stroke: var(--color-neutral-600);
+  flex: none;
+}
+
+.icono-mes {
+  stroke: var(--color-neutral-700);
+}
+
+.icono-flecha {
+  stroke: var(--color-neutral-500);
+  flex: none;
+}
+
+.icono-export {
+  stroke: var(--color-accent-700);
+  flex: none;
+}
+
+.icono-salvia {
+  stroke: var(--color-accent-2-700);
+  flex: none;
+}
+
+.icono-palomita {
+  stroke: #f0fae1;
+}
+
+.icono-descarga {
+  stroke: var(--color-bg);
+  flex: none;
+}
+
+/* ── Teclado numérico ─────────────────────────────────────────────────── */
+
+.tecla {
+  height: 52px;
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-100);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-heading);
+  font-size: 21px;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease;
+}
+
+.tecla:hover {
+  background: var(--color-neutral-200);
+}
+
+.tecla:active {
+  background: var(--color-neutral-300);
+  transform: scale(0.97);
+}
+
+.tecla__icono {
+  stroke: var(--color-neutral-700);
+}
+
+/* ── Hoja modal ───────────────────────────────────────────────────────── */
+
+.hoja {
+  animation: subir 0.22s ease;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Entradas de texto ────────────────────────────────────────────────── */
+
+.campo {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 16px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-text);
+  caret-color: var(--color-accent);
+  background: var(--color-neutral-100);
+  border: 1px solid var(--color-divider);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.campo::placeholder {
+  color: var(--color-neutral-500);
+}
+
+.campo:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+textarea.campo {
+  border-radius: var(--radius-lg);
+  min-height: 84px;
+  resize: vertical;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

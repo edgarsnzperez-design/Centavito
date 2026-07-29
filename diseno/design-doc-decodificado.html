@@ -1,0 +1,1241 @@
+﻿<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<script>
+(function(){
+  var map = {'./ios-frame.jsx':'iosFrame','ios-frame.jsx':'iosFrame'};
+  function swap(u){
+    try {
+      var k = String(u).replace(/^.*\//, './');
+      var id = map[String(u)] || map[k] || map[k.slice(2)];
+      var r = window.__resources || {};
+      return id && r[id] ? r[id] : u;
+    } catch(e) { return u; }
+  }
+  var f = window.fetch;
+  window.fetch = function(input, init){
+    if (typeof input === 'string') input = swap(input);
+    else if (input && input.url) { var n = swap(input.url); if (n !== input.url) input = new Request(n, input); }
+    return f.call(this, input, init);
+  };
+})();
+</script>
+<script src="ab789c8f-a227-49b8-9790-5d268fede298"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<meta name="design_doc_mode" content="canvas">
+<style>/* Organic — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
+/* latin-ext */
+@font-face {
+  font-family: 'Caprasimo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("78eafc47-bfe0-409f-afb0-c17c2c647f64") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Caprasimo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("eb2204b7-f081-4a61-b370-379ec248fcb7") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("c241a028-620d-4c90-93ca-44984b1a0e7d") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("4d331dbd-1ed1-4c8e-9d15-f572c58f5cad") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("c241a028-620d-4c90-93ca-44984b1a0e7d") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("4d331dbd-1ed1-4c8e-9d15-f572c58f5cad") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("c241a028-620d-4c90-93ca-44984b1a0e7d") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("4d331dbd-1ed1-4c8e-9d15-f572c58f5cad") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+:root {
+  --color-bg: #f5ead8;
+  --color-surface: #ebddc5;
+  --color-text: #201e1d;
+  --color-accent: #c67139;
+  --color-accent-2: #7a8a5e;
+  --color-divider: color-mix(in srgb, #201e1d 16%, transparent);
+
+  /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
+     same step of any role matches the others in visual value. */
+  --color-neutral-100: #f9f4ed;
+  --color-neutral-200: #eee7db;
+  --color-neutral-300: #dcd3c4;
+  --color-neutral-400: #c0b6a5;
+  --color-neutral-500: #a19786;
+  --color-neutral-600: #82796a;
+  --color-neutral-700: #645c50;
+  --color-neutral-800: #474238;
+  --color-neutral-900: #2e2b25;
+
+  --color-accent-100: #fff2eb;
+  --color-accent-200: #ffe1d0;
+  --color-accent-300: #ffc6a5;
+  --color-accent-400: #f6a06b;
+  --color-accent-500: #d67f48;
+  --color-accent-600: #b2622d;
+  --color-accent-700: #8c491a;
+  --color-accent-800: #643312;
+  --color-accent-900: #402310;
+
+  --color-accent-2-100: #f0fae1;
+  --color-accent-2-200: #e1eecc;
+  --color-accent-2-300: #ccdbb2;
+  --color-accent-2-400: #aebf92;
+  --color-accent-2-500: #8fa073;
+  --color-accent-2-600: #728157;
+  --color-accent-2-700: #56633f;
+  --color-accent-2-800: #3d472b;
+  --color-accent-2-900: #272e1b;
+
+  --font-heading: "Caprasimo", system-ui, sans-serif;
+  --font-heading-weight: 400;
+  --font-body: "Figtree", system-ui, sans-serif;
+
+  --space-1: 4.4px;
+  --space-2: 8.8px;
+  --space-3: 13.2px;
+  --space-4: 17.6px;
+  --space-6: 26.4px;
+  --space-8: 35.2px;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  /* Elevation — derived from the ground: soft ink-tinted shadows on a
+     light theme, a hairline edge + ambient darkness on a dark one. */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2e2b25 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #2e2b25 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #2e2b25 22%, transparent);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+
+.washed{filter:saturate(0.6) contrast(0.85) brightness(1.1) opacity(0.94)}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Components — built with the tokens above. Plain CSS
+   on plain HTML: no JavaScript, no build step. Each class is documented in
+   readme.md and demonstrated in foundations/ and components/.
+   ══════════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
+}
+h1 { font-size: 42px; }
+h2 { font-size: 32px; }
+h3 { font-size: 25px; }
+h4 { font-size: 20px; }
+h5 { font-size: 16px; }
+h6 { font-size: 13px; }
+h6 { letter-spacing: 0.08em; text-transform: uppercase; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+figcaption {
+  font-size: 11px; margin-top: var(--space-1);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+/* — rules — */
+.hr {
+  height: 1px; border: 0; margin: var(--space-4) 0;
+  background: var(--color-divider);
+}
+
+/* — buttons — */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none;
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 14px; line-height: 1.2; color: var(--color-text); /* matches the .input's 14px —
+     the pair sits side by side in sign-up rows */
+  background: transparent; border: 1px solid transparent;
+  padding: var(--space-2) calc(var(--space-3) * 1.2);
+  border-radius: var(--radius-md);
+}
+.btn svg { display: block; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--color-accent); color: var(--color-bg); }
+.btn-primary:hover { background: var(--color-accent-600); }
+.btn-primary:active { background: var(--color-accent-700); }
+.btn-secondary { border-color: var(--color-divider); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.btn-icon { width: 36px; height: 36px; padding: 0; }
+.btn-block { width: 100%; margin-top: var(--space-2); }
+
+/* — forms — */
+.field > label {
+  display: block; font-size: 12px; margin-bottom: 5px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+.input {
+  width: 100%; min-height: 36px; padding: 6px 10px; font: inherit;
+  font-size: 14px; color: var(--color-text); caret-color: var(--color-accent);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+.input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+textarea.input { min-height: 90px; resize: vertical; }
+.radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+.radio input, .seg-opt input {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+.radio .dot {
+  width: 16px; height: 16px; flex: none; border-radius: 50%;
+  border: 1.5px solid var(--color-divider);
+}
+.radio:hover .dot { border-color: var(--color-accent); }
+.radio input:checked + .dot {
+  border-color: var(--color-accent); background: var(--color-accent);
+  box-shadow: inset 0 0 0 4px var(--color-bg);
+}
+.radio input:focus-visible + .dot { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.seg {
+  display: inline-flex; overflow: hidden;
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.seg-opt {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; font-size: 13px; cursor: pointer;
+}
+.seg-opt + .seg-opt { border-left: 1px solid var(--color-divider); }
+.seg-opt:has(input:checked) { background: var(--color-accent); color: var(--color-bg); }
+.seg-opt:not(:has(input:checked)):hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.seg-opt:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+
+/* — cards — */
+.card {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface);
+}
+.card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
+.card-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 17px; line-height: 1.2;
+}
+.card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; }
+.card-meta {
+  display: flex; align-items: center; gap: 6px; font-size: 11px;
+  color: color-mix(in srgb, var(--color-text) 50%, transparent);
+}
+.elev-sm { box-shadow: var(--shadow-sm); }
+.elev-md { box-shadow: var(--shadow-md); }
+.elev-lg { box-shadow: var(--shadow-lg); }
+
+/* — tags — */
+.tag {
+  display: inline-flex; align-items: center; font-size: 11px;
+  letter-spacing: 0.02em; padding: 3px 10px;
+  border-radius: calc(var(--radius-md) * 0.75);
+}
+.tag-accent { background: var(--color-accent-100); color: var(--color-accent-800); }
+.tag-accent-2 { background: var(--color-accent-2-100); color: var(--color-accent-2-800); }
+.tag-neutral { background: var(--color-neutral-100); color: var(--color-neutral-800); }
+.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
+
+/* — navigation — */
+.nav {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: none;
+}
+.nav-brand {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 18px; margin-right: auto;
+}
+.nav a { color: inherit; text-decoration: none; font-size: 14px; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--color-accent); }
+
+/* — tables — */
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th {
+  text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  padding: var(--space-2); border-bottom: 1px solid var(--color-divider);
+}
+.table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+.table tbody tr:hover { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
+
+/* — dialog — */
+.dialog-backdrop {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--color-neutral-900) 50%, transparent);
+}
+.dialog {
+  width: min(440px, 100%); display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-4); border-radius: var(--radius-lg);
+  background: var(--color-surface); box-shadow: var(--shadow-lg);
+}
+.dialog-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 20px;
+}
+.dialog-body { font-size: 14px; opacity: 0.85; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* — rounded frame: everything softens, small controls go pill — */
+.card, .dialog { border-radius: calc(var(--radius-lg) * 1.15); }
+.btn, .tag, .seg, .input { border-radius: 999px; }
+.input { padding-inline: 14px; }
+
+</style>
+<script src="f073b1d2-41ff-4457-836d-00faab90cac6"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'Caprasimo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("78eafc47-bfe0-409f-afb0-c17c2c647f64") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Caprasimo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("eb2204b7-f081-4a61-b370-379ec248fcb7") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("c241a028-620d-4c90-93ca-44984b1a0e7d") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("4d331dbd-1ed1-4c8e-9d15-f572c58f5cad") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("c241a028-620d-4c90-93ca-44984b1a0e7d") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("4d331dbd-1ed1-4c8e-9d15-f572c58f5cad") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("c241a028-620d-4c90-93ca-44984b1a0e7d") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("4d331dbd-1ed1-4c8e-9d15-f572c58f5cad") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("c241a028-620d-4c90-93ca-44984b1a0e7d") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("4d331dbd-1ed1-4c8e-9d15-f572c58f5cad") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<script src="7b3e438e-37c4-441c-a085-0312c4d7b9ea"></script>
+<style>
+body{margin:0;background:#efe6d6;font-family:"Figtree",system-ui,sans-serif}
+a{color:#8c491a}a:hover{color:#643312}
+.dv-turn{padding:44px 48px 36px;border-bottom:1px solid rgba(32,30,29,.1)}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#201e1d;color:#f5ead8;border-radius:999px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 "Figtree",system-ui,sans-serif;color:#201e1d}
+.dv-sub{font:400 12.5px/1.5 "Figtree",system-ui,sans-serif;color:rgba(32,30,29,.55);max-width:720px;margin:0 0 26px}
+.dv-rowlabel{font:600 11px/1 "Figtree",system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:rgba(32,30,29,.45);margin:34px 0 16px}
+.dv-opts{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(32,30,29,.09);color:#201e1d;border-radius:999px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11.5px/1.3 "Figtree",system-ui,sans-serif;color:rgba(32,30,29,.6);max-width:402px}
+.dv-opt:target .dv-oid{background:#c67139;color:#fff}
+.dv-next{margin:30px 0 0;font:12px/1.6 "Figtree",system-ui,sans-serif;color:rgba(32,30,29,.5)}
+.dv-note{margin:8px 0 0;font:11.5px/1.5 "Figtree",system-ui,sans-serif;color:rgba(32,30,29,.5);max-width:402px}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Centavo — app de finanzas personales (iPhone)</span></div>
+<p class="dv-sub">Sistema: fondo crema, títulos Caprasimo, acento terracota para gastos y salvia para ingresos, contenedores muy redondeados (28px) y píldoras. Inicio confirmado: <a class="dv-oid" href="#1a">1a</a>. Cada pantalla usa la misma barra de pestañas y el mismo bloque de encabezado. Tono cálido y cercano, todo en quetzales. El botón de exportar en <a class="dv-oid" href="#1h">1h</a> descarga un archivo real.</p>
+
+<p class="dv-rowlabel">Inicio / resumen — dirección elegida</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Saldo grande — el número manda, dona de categorías y presupuestos debajo (elegida)</div>
+<x-import component-from-global-scope="IOSDevice" from="ac25d932-7cc7-4f58-811f-10333dfede61#/ios-frame.jsx" hint-size="402px,874px">
+<div style="width:100%;min-height:100%;box-sizing:border-box;background:var(--color-bg);padding:62px 18px 104px;font-family:var(--font-body);color:var(--color-text)">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+    <div>
+      <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);font-weight:600">Julio 2026</div>
+      <div style="font-family:var(--font-heading);font-size:27px;line-height:1.1;margin-top:4px">Hola, Ana</div>
+    </div>
+    <div style="width:44px;height:44px;border-radius:999px;background:var(--color-accent-200);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:17px;color:var(--color-accent-800)">A</div>
+  </div>
+
+  <div style="background:var(--color-accent-900);border-radius:var(--radius-lg);padding:22px 22px 20px;color:var(--color-bg);box-shadow:var(--shadow-md);position:relative;overflow:hidden">
+    <div style="position:absolute;right:-38px;top:-38px;width:150px;height:150px;border-radius:999px;background:rgba(255,255,255,.06)"></div>
+    <div style="font-size:12.5px;opacity:.75;position:relative">Te queda este mes</div>
+    <div style="font-family:var(--font-heading);font-size:44px;line-height:1.05;margin-top:6px;position:relative">Q5,954<span style="font-size:24px;opacity:.7">.10</span></div>
+    <div style="display:flex;gap:10px;margin-top:18px;position:relative">
+      <div style="flex:1;background:rgba(255,255,255,.1);border-radius:var(--radius-md);padding:11px 13px">
+        <div style="font-size:11px;opacity:.7">Ingresos</div>
+        <div style="font-size:16px;font-weight:700;color:var(--color-accent-2-300);margin-top:2px">Q9,700.00</div>
+      </div>
+      <div style="flex:1;background:rgba(255,255,255,.1);border-radius:var(--radius-md);padding:11px 13px">
+        <div style="font-size:11px;opacity:.7">Gastos</div>
+        <div style="font-size:16px;font-weight:700;color:var(--color-accent-300);margin-top:2px">Q3,745.90</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:18px;background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:18px;margin-top:14px;box-shadow:var(--shadow-sm)">
+    <div style="width:112px;height:112px;border-radius:999px;flex:none;background:conic-gradient(var(--color-accent-500) 0 33%,var(--color-accent-700) 33% 52%,var(--color-accent-2-500) 52% 62%,var(--color-accent-2-300) 62% 70%,var(--color-neutral-400) 70% 73%,var(--color-accent-200) 73% 100%);display:flex;align-items:center;justify-content:center">
+      <div style="width:70px;height:70px;border-radius:999px;background:var(--color-neutral-100);display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <div style="font-family:var(--font-heading);font-size:17px;line-height:1">33%</div>
+        <div style="font-size:9.5px;color:var(--color-neutral-600)">comida</div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:9px">
+      <div style="font-family:var(--font-heading);font-size:15px;margin-bottom:1px">En qué se fue</div>
+      <sc-for list="{{ donaLeyenda }}" as="c" hint-placeholder-count="4">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12.5px">
+          <span style="width:10px;height:10px;border-radius:999px;background:{{ c.color }};flex:none"></span>
+          <span style="flex:1">{{ c.nombre }}</span>
+          <span style="font-weight:600;color:var(--color-neutral-700)">{{ c.pct }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 12px">
+    <div style="font-family:var(--font-heading);font-size:17px">Presupuestos</div>
+    <span style="font-size:12.5px;color:var(--color-accent-700);font-weight:600;white-space:nowrap;flex:none">Ver todos</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:13px;background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:17px 18px;box-shadow:var(--shadow-sm)">
+    <sc-for list="{{ presupuestosTop }}" as="p" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;font-size:13px">
+          <span style="font-weight:600">{{ p.nombre }}</span>
+          <span style="color:var(--color-neutral-600)">{{ p.texto }}</span>
+        </div>
+        <div style="height:9px;border-radius:999px;background:var(--color-neutral-200);overflow:hidden">
+          <div style="height:100%;border-radius:999px;width:{{ p.pct }};background:{{ p.color }}"></div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="font-family:var(--font-heading);font-size:17px;margin:24px 2px 12px;white-space:nowrap">Últimos movimientos</div>
+  <div style="display:flex;flex-direction:column;background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:6px 16px;box-shadow:var(--shadow-sm)">
+    <sc-for list="{{ ultimos }}" as="m" hint-placeholder-count="4">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--color-divider)">
+        <div style="width:38px;height:38px;border-radius:999px;flex:none;background:{{ m.tinte }};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:{{ m.tintaIcono }}">{{ m.iniciales }}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.titulo }}</div>
+          <div style="font-size:11.5px;color:var(--color-neutral-600)">{{ m.meta }}</div>
+        </div>
+        <div style="font-size:14.5px;font-weight:700;color:{{ m.tinta }}">{{ m.monto }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:88px;background:rgba(249,244,237,.94);backdrop-filter:blur(14px);border-top:1px solid var(--color-divider);display:flex;align-items:flex-start;justify-content:space-between;padding:10px 22px 0">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#c67139" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>
+      <span style="font-size:10px;font-weight:700;color:var(--color-accent-700)">Inicio</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Movs.</span>
+    </div>
+    <div style="width:56px;display:flex;justify-content:center">
+      <div style="width:54px;height:54px;border-radius:999px;background:var(--color-accent);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;margin-top:-16px">
+        <svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="#f5ead8" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Reportes</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Ajustes</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+</div>
+
+<p class="dv-rowlabel">El resto del flujo</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Registrar movimiento — monto, tipo, categoría y cuenta en una sola hoja</div>
+<x-import component-from-global-scope="IOSDevice" from="ac25d932-7cc7-4f58-811f-10333dfede61#/ios-frame.jsx" hint-size="402px,874px">
+<div style="width:100%;min-height:100%;box-sizing:border-box;background:var(--color-bg);padding:62px 18px 24px;font-family:var(--font-body);color:var(--color-text)">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+    <span style="font-size:13.5px;color:var(--color-neutral-600);font-weight:600">Cancelar</span>
+    <span style="font-family:var(--font-heading);font-size:17px">Nuevo movimiento</span>
+    <span style="width:52px"></span>
+  </div>
+
+  <div style="display:flex;background:var(--color-neutral-200);border-radius:999px;padding:5px;gap:5px">
+    <div style="flex:1;text-align:center;background:var(--color-accent);color:var(--color-bg);border-radius:999px;padding:10px 0;font-family:var(--font-heading);font-size:14px">Gasto</div>
+    <div style="flex:1;text-align:center;padding:10px 0;font-size:14px;font-weight:600;color:var(--color-neutral-700)">Ingreso</div>
+  </div>
+
+  <div style="text-align:center;padding:34px 0 26px">
+    <div style="font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--color-neutral-600);font-weight:700">Monto</div>
+    <div style="font-family:var(--font-heading);font-size:52px;line-height:1.1;margin-top:8px;color:var(--color-accent-800)">Q412.50</div>
+    <div style="font-size:12.5px;color:var(--color-neutral-600);margin-top:6px">Súper La Torre</div>
+  </div>
+
+  <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);font-weight:700;margin:0 2px 10px">Categoría</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <sc-for list="{{ chipsCategoria }}" as="c" hint-placeholder-count="6">
+      <div style="border-radius:999px;padding:9px 15px;font-size:13px;font-weight:600;background:{{ c.fondo }};color:{{ c.tinta }};border:1px solid {{ c.borde }}">{{ c.nombre }}</div>
+    </sc-for>
+  </div>
+
+  <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);font-weight:700;margin:22px 2px 10px">Cuenta o método</div>
+  <div style="display:flex;flex-direction:column;gap:9px">
+    <sc-for list="{{ cuentas }}" as="c" hint-placeholder-count="3">
+      <div style="display:flex;align-items:center;gap:13px;background:var(--color-neutral-100);border:1px solid {{ c.borde }};border-radius:var(--radius-md);padding:13px 15px;box-shadow:var(--shadow-sm)">
+        <div style="width:34px;height:34px;border-radius:999px;background:{{ c.tinte }};flex:none"></div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:600">{{ c.nombre }}</div>
+          <div style="font-size:11.5px;color:var(--color-neutral-600)">{{ c.saldo }}</div>
+        </div>
+        <div style="width:22px;height:22px;border-radius:999px;border:2.75px solid {{ c.radioBorde }};background:{{ c.radioFondo }}"></div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:26px">
+    <div style="flex:1;text-align:center;border-radius:999px;padding:15px 0;font-family:var(--font-heading);font-size:15px;border:1px solid var(--color-divider)">Guardar y otro</div>
+    <div style="flex:1;text-align:center;border-radius:999px;padding:15px 0;font-family:var(--font-heading);font-size:15px;background:var(--color-accent);color:var(--color-bg);box-shadow:var(--shadow-md)">Guardar</div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<div class="dv-opt" id="1e">
+<div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Movimientos con filtros — chips de tipo, categoría y cuenta; agrupado por día</div>
+<x-import component-from-global-scope="IOSDevice" from="ac25d932-7cc7-4f58-811f-10333dfede61#/ios-frame.jsx" hint-size="402px,874px">
+<div style="width:100%;min-height:100%;box-sizing:border-box;background:var(--color-bg);padding:62px 18px 104px;font-family:var(--font-body);color:var(--color-text)">
+  <div style="font-family:var(--font-heading);font-size:25px;margin-bottom:14px">Movimientos</div>
+  <div style="display:flex;align-items:center;gap:10px;background:var(--color-neutral-200);border-radius:999px;padding:12px 16px;margin-bottom:14px">
+    <svg width="17" height="17" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+    <span style="font-size:14px;color:var(--color-neutral-600)">Buscar comercio o nota</span>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+    <sc-for list="{{ filtros }}" as="f" hint-placeholder-count="5">
+      <div style="border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;background:{{ f.fondo }};color:{{ f.tinta }};border:1px solid {{ f.borde }};display:flex;align-items:center;gap:6px">{{ f.nombre }}</div>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 8px">
+    <span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--color-neutral-600)">26 de julio</span>
+    <span style="font-size:12.5px;color:var(--color-neutral-700);font-weight:600">−Q450.50</span>
+  </div>
+  <div style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:4px 16px;box-shadow:var(--shadow-sm)">
+    <sc-for list="{{ grupo26 }}" as="m" hint-placeholder-count="2">
+      <div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--color-divider)">
+        <div style="width:38px;height:38px;border-radius:999px;flex:none;background:{{ m.tinte }};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:{{ m.tintaIcono }}">{{ m.iniciales }}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:600">{{ m.titulo }}</div>
+          <div style="font-size:11.5px;color:var(--color-neutral-600)">{{ m.meta }}</div>
+        </div>
+        <div style="font-size:14.5px;font-weight:700;color:{{ m.tinta }}">{{ m.monto }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 8px">
+    <span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--color-neutral-600)">25 de julio</span>
+    <span style="font-size:12.5px;color:var(--color-accent-2-700);font-weight:600">+Q8,462.00</span>
+  </div>
+  <div style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:4px 16px;box-shadow:var(--shadow-sm)">
+    <sc-for list="{{ grupo25 }}" as="m" hint-placeholder-count="3">
+      <div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--color-divider)">
+        <div style="width:38px;height:38px;border-radius:999px;flex:none;background:{{ m.tinte }};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:{{ m.tintaIcono }}">{{ m.iniciales }}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:600">{{ m.titulo }}</div>
+          <div style="font-size:11.5px;color:var(--color-neutral-600)">{{ m.meta }}</div>
+        </div>
+        <div style="font-size:14.5px;font-weight:700;color:{{ m.tinta }}">{{ m.monto }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 8px">
+    <span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--color-neutral-600)">23 de julio</span>
+    <span style="font-size:12.5px;color:var(--color-neutral-700);font-weight:600">−Q285.40</span>
+  </div>
+  <div style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:4px 16px;box-shadow:var(--shadow-sm)">
+    <div style="display:flex;align-items:center;gap:12px;padding:13px 0">
+      <div style="width:38px;height:38px;border-radius:999px;flex:none;background:var(--color-neutral-200);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--color-neutral-700)">EE</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;font-weight:600">Luz — EEGSA</div>
+        <div style="font-size:11.5px;color:var(--color-neutral-600)">Servicios · Banrural</div>
+      </div>
+      <div style="font-size:14.5px;font-weight:700;color:var(--color-accent-800)">−Q285.40</div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:88px;background:rgba(249,244,237,.94);backdrop-filter:blur(14px);border-top:1px solid var(--color-divider);display:flex;align-items:flex-start;justify-content:space-between;padding:10px 22px 0">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Inicio</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#c67139" stroke-width="2.75" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"></path></svg>
+      <span style="font-size:10px;font-weight:700;color:var(--color-accent-700)">Movs.</span>
+    </div>
+    <div style="width:56px;display:flex;justify-content:center">
+      <div style="width:54px;height:54px;border-radius:999px;background:var(--color-accent);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;margin-top:-16px">
+        <svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="#f5ead8" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Reportes</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Ajustes</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<div class="dv-opt" id="1f">
+<div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Categorías y presupuestos — barras de progreso y aviso cuando algo se pasa</div>
+<x-import component-from-global-scope="IOSDevice" from="ac25d932-7cc7-4f58-811f-10333dfede61#/ios-frame.jsx" hint-size="402px,874px">
+<div style="width:100%;min-height:100%;box-sizing:border-box;background:var(--color-bg);padding:62px 18px 104px;font-family:var(--font-body);color:var(--color-text)">
+  <div style="font-family:var(--font-heading);font-size:25px">Presupuestos</div>
+  <div style="font-size:13px;color:var(--color-neutral-700);margin-top:6px;line-height:1.5">Llevas <strong>Q3,745.90</strong> de <strong>Q4,200</strong> presupuestados en julio.</div>
+
+  <div style="margin-top:18px;background:var(--color-accent-2-200);border-radius:var(--radius-lg);padding:18px">
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--color-accent-2-800);font-weight:600;margin-bottom:9px">
+      <span>Total del mes</span><span>89%</span>
+    </div>
+    <div style="height:12px;border-radius:999px;background:rgba(255,255,255,.6);overflow:hidden">
+      <div style="width:89%;height:100%;border-radius:999px;background:var(--color-accent-2-600)"></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
+    <sc-for list="{{ presupuestosDetalle }}" as="p" hint-placeholder-count="6">
+      <div style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:16px 17px;box-shadow:var(--shadow-sm)">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:11px">
+          <div style="width:36px;height:36px;border-radius:999px;flex:none;background:{{ p.tinte }}"></div>
+          <div style="flex:1">
+            <div style="font-size:14.5px;font-weight:700">{{ p.nombre }}</div>
+            <div style="font-size:11.5px;color:var(--color-neutral-600)">{{ p.texto }}</div>
+          </div>
+          <div style="font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;background:{{ p.badgeFondo }};color:{{ p.badgeTinta }}">{{ p.badge }}</div>
+        </div>
+        <div style="height:10px;border-radius:999px;background:var(--color-neutral-200);overflow:hidden">
+          <div style="height:100%;border-radius:999px;width:{{ p.pct }};background:{{ p.color }}"></div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:16px;border:1px dashed var(--color-neutral-400);border-radius:var(--radius-lg);padding:17px;display:flex;align-items:center;gap:12px;color:var(--color-neutral-700)">
+    <svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+    <span style="font-size:13.5px;font-weight:600">Crear una categoría nueva</span>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:88px;background:rgba(249,244,237,.94);backdrop-filter:blur(14px);border-top:1px solid var(--color-divider);display:flex;align-items:flex-start;justify-content:space-between;padding:10px 22px 0">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Inicio</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Movs.</span>
+    </div>
+    <div style="width:56px;display:flex;justify-content:center">
+      <div style="width:54px;height:54px;border-radius:999px;background:var(--color-accent);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;margin-top:-16px">
+        <svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="#f5ead8" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Reportes</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Ajustes</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<div class="dv-opt" id="1g">
+<div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Reportes — dona por categoría, comparación con junio y barras por semana</div>
+<x-import component-from-global-scope="IOSDevice" from="ac25d932-7cc7-4f58-811f-10333dfede61#/ios-frame.jsx" hint-size="402px,874px">
+<div style="width:100%;min-height:100%;box-sizing:border-box;background:var(--color-bg);padding:62px 18px 104px;font-family:var(--font-body);color:var(--color-text)">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <div style="font-family:var(--font-heading);font-size:25px">Reportes</div>
+    <div style="display:flex;align-items:center;gap:7px;background:var(--color-neutral-200);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600">Julio 2026
+      <svg width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="#645c50" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+    </div>
+  </div>
+
+  <div style="margin-top:18px;background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:20px 18px;box-shadow:var(--shadow-sm)">
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div style="width:198px;height:198px;border-radius:999px;background:conic-gradient(var(--color-accent-500) 0 33%,var(--color-accent-700) 33% 52%,var(--color-accent-2-500) 52% 62%,var(--color-accent-2-300) 62% 70%,var(--color-neutral-400) 70% 73%,var(--color-accent-200) 73% 100%);display:flex;align-items:center;justify-content:center">
+        <div style="width:132px;height:132px;border-radius:999px;background:var(--color-neutral-100);display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);font-weight:700">Gastos</div>
+          <div style="font-family:var(--font-heading);font-size:24px;margin-top:3px">Q3,746</div>
+          <div style="font-size:11px;color:var(--color-accent-2-700);font-weight:700;margin-top:3px">−8% vs junio</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:11px;margin-top:20px">
+      <sc-for list="{{ categoriasReporte }}" as="c" hint-placeholder-count="6">
+        <div style="display:flex;align-items:center;gap:10px;font-size:13.5px">
+          <span style="width:11px;height:11px;border-radius:999px;background:{{ c.color }};flex:none"></span>
+          <span style="flex:1;font-weight:600">{{ c.nombre }}</span>
+          <span style="color:var(--color-neutral-700)">{{ c.monto }}</span>
+          <span style="width:42px;text-align:right;font-weight:700">{{ c.pct }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-sm)">
+    <div style="font-family:var(--font-heading);font-size:16px;margin-bottom:16px">Gasto por semana</div>
+    <div style="display:flex;align-items:flex-end;gap:14px;height:132px">
+      <sc-for list="{{ semanas }}" as="s" hint-placeholder-count="4">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end">
+          <span style="font-size:11px;font-weight:700;color:var(--color-neutral-700)">{{ s.monto }}</span>
+          <div style="width:100%;border-radius:14px 14px 8px 8px;height:{{ s.altura }};background:{{ s.color }}"></div>
+          <span style="font-size:11px;color:var(--color-neutral-600)">{{ s.nombre }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;display:flex;align-items:center;gap:12px;background:var(--color-accent-200);border-radius:var(--radius-lg);padding:17px">
+    <div style="flex:1;font-size:13px;color:var(--color-accent-900);line-height:1.45">La comida se llevó un tercio del mes. Si bajas Q200, cierras agosto con Q6,150.</div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:88px;background:rgba(249,244,237,.94);backdrop-filter:blur(14px);border-top:1px solid var(--color-divider);display:flex;align-items:flex-start;justify-content:space-between;padding:10px 22px 0">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Inicio</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Movs.</span>
+    </div>
+    <div style="width:56px;display:flex;justify-content:center">
+      <div style="width:54px;height:54px;border-radius:999px;background:var(--color-accent);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;margin-top:-16px">
+        <svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="#f5ead8" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#c67139" stroke-width="2.75" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"></path></svg>
+      <span style="font-size:10px;font-weight:700;color:var(--color-accent-700)">Reportes</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Ajustes</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+<div class="dv-opt" id="1h">
+<div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>Exportar a Excel — envío mensual automático + botón de descarga que funciona de verdad</div>
+<x-import component-from-global-scope="IOSDevice" from="ac25d932-7cc7-4f58-811f-10333dfede61#/ios-frame.jsx" hint-size="402px,874px">
+<div style="width:100%;min-height:100%;box-sizing:border-box;background:var(--color-bg);padding:62px 18px 104px;font-family:var(--font-body);color:var(--color-text)">
+  <div style="font-family:var(--font-heading);font-size:25px">Exportar</div>
+  <div style="font-size:13px;color:var(--color-neutral-700);margin-top:6px;line-height:1.5">Tu registro completo en una hoja de cálculo, con una fila por movimiento.</div>
+
+  <div style="margin-top:20px;background:var(--color-accent-2-200);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div style="flex:1">
+        <div style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--color-accent-2-800)">Envío automático</div>
+        <div style="font-family:var(--font-heading);font-size:19px;margin-top:6px;color:var(--color-accent-2-900)">Cada 1 de mes</div>
+      </div>
+      <div style="width:56px;height:32px;border-radius:999px;background:var(--color-accent-2-600);display:flex;align-items:center;padding:3px;box-sizing:border-box;justify-content:flex-end">
+        <div style="width:26px;height:26px;border-radius:999px;background:#fff"></div>
+      </div>
+    </div>
+    <div style="height:1px;background:rgba(32,30,29,.14);margin:16px 0"></div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--color-accent-2-900)">
+      <div style="display:flex;justify-content:space-between"><span>Se envía a</span><strong>ana@correo.com</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Próximo envío</span><strong>1 de agosto, 8:00</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Formato</span><strong>{{ formatoEtiqueta }}</strong></div>
+    </div>
+  </div>
+
+  <div style="margin-top:18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--color-neutral-600);margin-left:2px">Qué incluye</div>
+  <div style="margin-top:10px;background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:6px 17px;box-shadow:var(--shadow-sm)">
+    <sc-for list="{{ incluye }}" as="i" hint-placeholder-count="4">
+      <div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--color-divider)">
+        <div style="width:22px;height:22px;border-radius:999px;background:var(--color-accent-2-600);flex:none;display:flex;align-items:center;justify-content:center">
+          <svg width="13" height="13" sc-camel-view-box="0 0 24 24" fill="none" stroke="#f0fae1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+        </div>
+        <span style="flex:1;font-size:13.5px;font-weight:600">{{ i.nombre }}</span>
+        <span style="font-size:12px;color:var(--color-neutral-600)">{{ i.detalle }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:18px;background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:17px;box-shadow:var(--shadow-sm)">
+    <div style="display:flex;align-items:center;gap:13px">
+      <div style="width:44px;height:44px;border-radius:12px;flex:none;background:var(--color-accent-2-600);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:15px;color:#f0fae1">X</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;font-weight:700">{{ nombreArchivo }}</div>
+        <div style="font-size:11.5px;color:var(--color-neutral-600)">8 movimientos · 3 hojas · listo</div>
+      </div>
+    </div>
+    <div sc-camel-on-click="{{ exportar }}" style="margin-top:15px;border-radius:999px;padding:16px 0;text-align:center;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:16px;box-shadow:var(--shadow-md);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px" style-hover="background:var(--color-accent-600)" style-active="background:var(--color-accent-700)">
+      <svg width="19" height="19" sc-camel-view-box="0 0 24 24" fill="none" stroke="#f5ead8" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14"></path></svg>
+      {{ textoBoton }}
+    </div>
+    <div style="margin-top:11px;text-align:center;border-radius:999px;padding:13px 0;font-family:var(--font-heading);font-size:14px;border:1px solid var(--color-divider)">Cambiar rango de fechas</div>
+  </div>
+
+  <div style="margin-top:16px;font-size:12px;color:var(--color-neutral-600);text-align:center;line-height:1.5">Los últimos 6 envíos quedan guardados en Ajustes.</div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:88px;background:rgba(249,244,237,.94);backdrop-filter:blur(14px);border-top:1px solid var(--color-divider);display:flex;align-items:flex-start;justify-content:space-between;padding:10px 22px 0">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Inicio</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Movs.</span>
+    </div>
+    <div style="width:56px;display:flex;justify-content:center">
+      <div style="width:54px;height:54px;border-radius:999px;background:var(--color-accent);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;margin-top:-16px">
+        <svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="#f5ead8" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Reportes</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#c67139" stroke-width="2.75" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"></path></svg>
+      <span style="font-size:10px;font-weight:700;color:var(--color-accent-700)">Ajustes</span>
+    </div>
+  </div>
+</div>
+</x-import>
+<p class="dv-note">El botón «{{ textoBoton }}» descarga un archivo real con los 8 movimientos de ejemplo, el resumen del mes y los presupuestos.</p>
+</div>
+
+<div class="dv-opt" id="1i">
+<div class="dv-olabel"><a class="dv-oid" href="#1i">1i</a>Ajustes y cuentas — cuentas, moneda, recordatorio y historial de exportaciones</div>
+<x-import component-from-global-scope="IOSDevice" from="ac25d932-7cc7-4f58-811f-10333dfede61#/ios-frame.jsx" hint-size="402px,874px">
+<div style="width:100%;min-height:100%;box-sizing:border-box;background:var(--color-bg);padding:62px 18px 104px;font-family:var(--font-body);color:var(--color-text)">
+  <div style="font-family:var(--font-heading);font-size:25px;margin-bottom:16px">Ajustes</div>
+
+  <div style="display:flex;align-items:center;gap:14px;background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:17px;box-shadow:var(--shadow-sm)">
+    <div style="width:52px;height:52px;border-radius:999px;background:var(--color-accent-200);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:20px;color:var(--color-accent-800)">A</div>
+    <div style="flex:1">
+      <div style="font-size:15.5px;font-weight:700">Ana Morales</div>
+      <div style="font-size:12px;color:var(--color-neutral-600)">ana@correo.com</div>
+    </div>
+    <svg width="9" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="#a19786" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
+  </div>
+
+  <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--color-neutral-600);margin:22px 2px 10px">Tus cuentas</div>
+  <div style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:4px 17px;box-shadow:var(--shadow-sm)">
+    <sc-for list="{{ cuentasAjustes }}" as="c" hint-placeholder-count="3">
+      <div style="display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--color-divider)">
+        <div style="width:34px;height:34px;border-radius:999px;background:{{ c.tinte }};flex:none"></div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:600">{{ c.nombre }}</div>
+          <div style="font-size:11.5px;color:var(--color-neutral-600)">{{ c.tipo }}</div>
+        </div>
+        <div style="font-size:14px;font-weight:700">{{ c.saldo }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--color-neutral-600);margin:22px 2px 10px">Preferencias</div>
+  <div style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:4px 17px;box-shadow:var(--shadow-sm)">
+    <div style="display:flex;align-items:center;padding:15px 0;border-bottom:1px solid var(--color-divider);font-size:14px">
+      <span style="flex:1;font-weight:600">Moneda</span>
+      <span style="color:var(--color-neutral-600);margin-right:8px">Quetzal (Q)</span>
+      <svg width="8" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#a19786" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
+    </div>
+    <div style="display:flex;align-items:center;padding:15px 0;border-bottom:1px solid var(--color-divider);font-size:14px">
+      <span style="flex:1;font-weight:600">Recordatorio diario</span>
+      <span style="color:var(--color-neutral-600);margin-right:8px">21:00</span>
+      <svg width="8" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#a19786" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
+    </div>
+    <div style="display:flex;align-items:center;padding:15px 0;font-size:14px">
+      <span style="flex:1;font-weight:600">Excel mensual automático</span>
+      <div style="width:50px;height:29px;border-radius:999px;background:var(--color-accent-2-600);display:flex;align-items:center;padding:3px;box-sizing:border-box;justify-content:flex-end">
+        <div style="width:23px;height:23px;border-radius:999px;background:#fff"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--color-neutral-600);margin:22px 2px 10px">Exportaciones recientes</div>
+  <div style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:4px 17px;box-shadow:var(--shadow-sm)">
+    <sc-for list="{{ historial }}" as="h" hint-placeholder-count="3">
+      <div style="display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--color-divider)">
+        <div style="width:32px;height:32px;border-radius:9px;background:var(--color-accent-2-600);flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:12px;color:#f0fae1">X</div>
+        <div style="flex:1">
+          <div style="font-size:13.5px;font-weight:600">{{ h.nombre }}</div>
+          <div style="font-size:11.5px;color:var(--color-neutral-600)">{{ h.meta }}</div>
+        </div>
+        <svg width="17" height="17" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8c491a" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14"></path></svg>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:88px;background:rgba(249,244,237,.94);backdrop-filter:blur(14px);border-top:1px solid var(--color-divider);display:flex;align-items:flex-start;justify-content:space-between;padding:10px 22px 0">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Inicio</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Movs.</span>
+    </div>
+    <div style="width:56px;display:flex;justify-content:center">
+      <div style="width:54px;height:54px;border-radius:999px;background:var(--color-accent);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;margin-top:-16px">
+        <svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="#f5ead8" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#82796a" stroke-width="2.75" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"></path></svg>
+      <span style="font-size:10px;color:var(--color-neutral-600)">Reportes</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:56px">
+      <svg width="23" height="23" sc-camel-view-box="0 0 24 24" fill="none" stroke="#c67139" stroke-width="2.75" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"></path></svg>
+      <span style="font-size:10px;font-weight:700;color:var(--color-accent-700)">Ajustes</span>
+    </div>
+  </div>
+</div>
+</x-import>
+</div>
+
+</div>
+<p class="dv-next">Prueba pedir: «que <a class="dv-oid" href="#1d">1d</a> tenga teclado numérico y nota» · «agrega la pantalla de detalle de un movimiento» · «hazlo navegable de verdad»</p>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;formato&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;xlsx&quot;,&quot;csv&quot;],&quot;default&quot;:&quot;xlsx&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Exportación&quot;},&quot;mostrarCentavos&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Exportación&quot;}}">
+class Component extends DCLogic {
+  state = { descargado: false };
+
+  get movimientos() {
+    return [
+      { fecha: "2026-07-26", titulo: "Súper La Torre", tipo: "Gasto", categoria: "Comida", cuenta: "Tarjeta BAC", monto: -412.5 },
+      { fecha: "2026-07-26", titulo: "Panadería San Martín", tipo: "Gasto", categoria: "Comida", cuenta: "Efectivo", monto: -38.0 },
+      { fecha: "2026-07-25", titulo: "Sueldo julio", tipo: "Ingreso", categoria: "Salario", cuenta: "Banrural", monto: 8500.0 },
+      { fecha: "2026-07-25", titulo: "Uber al trabajo", tipo: "Gasto", categoria: "Transporte", cuenta: "Efectivo", monto: -38.0 },
+      { fecha: "2026-07-24", titulo: "Café El Injerto", tipo: "Gasto", categoria: "Comida", cuenta: "Tarjeta BAC", monto: -65.0 },
+      { fecha: "2026-07-23", titulo: "Luz — EEGSA", tipo: "Gasto", categoria: "Servicios", cuenta: "Banrural", monto: -285.4 },
+      { fecha: "2026-07-22", titulo: "Farmacia Galeno", tipo: "Gasto", categoria: "Salud", cuenta: "Efectivo", monto: -120.0 },
+      { fecha: "2026-07-18", titulo: "Freelance diseño", tipo: "Ingreso", categoria: "Extras", cuenta: "Banrural", monto: 1200.0 },
+    ];
+  }
+
+  exportar = () => {
+    const formato = this.props.formato ?? "xlsx";
+    const decimales = (this.props.mostrarCentavos ?? true) ? 2 : 0;
+    const filas = this.movimientos.map(m => ({
+      Fecha: m.fecha,
+      Descripción: m.titulo,
+      Tipo: m.tipo,
+      Categoría: m.categoria,
+      "Cuenta / método": m.cuenta,
+      "Monto (Q)": Number(m.monto.toFixed(decimales)),
+    }));
+    const nombre = "Finanzas-julio-2026";
+    if (!window.XLSX) { alert("La librería de hoja de cálculo aún se está cargando. Intenta de nuevo."); return; }
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet(filas);
+    ws["!cols"] = [{ wch: 12 }, { wch: 26 }, { wch: 10 }, { wch: 14 }, { wch: 18 }, { wch: 13 }];
+    XLSX.utils.book_append_sheet(wb, ws, "Movimientos");
+    if (formato === "xlsx") {
+      const ingresos = this.movimientos.filter(m => m.monto > 0).reduce((a, m) => a + m.monto, 0);
+      const gastos = this.movimientos.filter(m => m.monto < 0).reduce((a, m) => a - m.monto, 0);
+      const resumen = XLSX.utils.aoa_to_sheet([
+        ["Resumen — julio 2026"],
+        [],
+        ["Ingresos (Q)", Number(ingresos.toFixed(2))],
+        ["Gastos (Q)", Number(gastos.toFixed(2))],
+        ["Saldo (Q)", Number((ingresos - gastos).toFixed(2))],
+        ["Movimientos", filas.length],
+      ]);
+      resumen["!cols"] = [{ wch: 22 }, { wch: 14 }];
+      XLSX.utils.book_append_sheet(wb, resumen, "Resumen");
+      const pres = XLSX.utils.aoa_to_sheet([
+        ["Categoría", "Presupuesto (Q)", "Gastado (Q)", "% usado"],
+        ["Comida", 1800, 1240, "69%"],
+        ["Transporte", 600, 385, "64%"],
+        ["Servicios", 900, 705, "78%"],
+        ["Ocio", 400, 295, "74%"],
+        ["Salud", 500, 120, "24%"],
+      ]);
+      pres["!cols"] = [{ wch: 16 }, { wch: 17 }, { wch: 14 }, { wch: 10 }];
+      XLSX.utils.book_append_sheet(wb, pres, "Presupuestos");
+      XLSX.writeFile(wb, nombre + ".xlsx");
+    } else {
+      XLSX.writeFile(wb, nombre + ".csv", { bookType: "csv" });
+    }
+    this.setState({ descargado: true });
+  };
+
+  renderVals() {
+    const A = { c5: "var(--color-accent-500)", c7: "var(--color-accent-700)", s5: "var(--color-accent-2-500)", s3: "var(--color-accent-2-300)", n4: "var(--color-neutral-400)", a2: "var(--color-accent-200)" };
+    const gasto = "var(--color-accent-800)";
+    const ingreso = "var(--color-accent-2-700)";
+    const mv = (titulo, meta, monto, iniciales, positivo, tinte, tintaIcono) => ({
+      titulo, meta, monto, iniciales,
+      tinta: positivo ? ingreso : gasto,
+      tinte: tinte || "var(--color-accent-200)",
+      tintaIcono: tintaIcono || "var(--color-accent-800)",
+    });
+    const formato = this.props.formato ?? "xlsx";
+
+    return {
+      exportar: this.exportar,
+      textoBoton: this.state.descargado ? "Descargado — bajar otra vez" : (formato === "xlsx" ? "Descargar Excel de julio" : "Descargar CSV de julio"),
+      formatoEtiqueta: formato === "xlsx" ? "Excel (.xlsx)" : "CSV (.csv)",
+      nombreArchivo: "Finanzas-julio-2026." + formato,
+
+      donaLeyenda: [
+        { nombre: "Comida", pct: "33%", color: A.c5 },
+        { nombre: "Servicios", pct: "19%", color: A.c7 },
+        { nombre: "Transporte", pct: "10%", color: A.s5 },
+        { nombre: "Ocio", pct: "8%", color: A.s3 },
+        { nombre: "Otros", pct: "30%", color: A.a2 },
+      ],
+      presupuestosTop: [
+        { nombre: "Comida", texto: "Q1,240 de Q1,800", pct: "69%", color: A.c5 },
+        { nombre: "Servicios", texto: "Q705 de Q900", pct: "78%", color: A.c7 },
+        { nombre: "Transporte", texto: "Q385 de Q600", pct: "64%", color: A.s5 },
+      ],
+      presupuestos: [
+        { nombre: "Comida", texto: "Q1,240 / Q1,800", pct: "69%", color: A.c5, tinte: "var(--color-accent-200)", tintaIcono: "var(--color-accent-800)" },
+        { nombre: "Servicios", texto: "Q705 / Q900", pct: "78%", color: A.c7, tinte: "var(--color-accent-200)", tintaIcono: "var(--color-accent-800)" },
+        { nombre: "Transporte", texto: "Q385 / Q600", pct: "64%", color: A.s5, tinte: "var(--color-accent-2-200)", tintaIcono: "var(--color-accent-2-800)" },
+        { nombre: "Ocio", texto: "Q295 / Q400", pct: "74%", color: A.s5, tinte: "var(--color-accent-2-200)", tintaIcono: "var(--color-accent-2-800)" },
+        { nombre: "Salud", texto: "Q120 / Q500", pct: "24%", color: A.n4, tinte: "var(--color-neutral-200)", tintaIcono: "var(--color-neutral-700)" },
+      ],
+      presupuestosDetalle: [
+        { nombre: "Comida", texto: "Q1,240 de Q1,800", pct: "69%", color: A.c5, tinte: "var(--color-accent-300)", badge: "Al día", badgeFondo: "var(--color-accent-2-200)", badgeTinta: "var(--color-accent-2-800)" },
+        { nombre: "Servicios", texto: "Q705 de Q900", pct: "78%", color: A.c7, tinte: "var(--color-accent-200)", badge: "Ojo", badgeFondo: "var(--color-accent-200)", badgeTinta: "var(--color-accent-800)" },
+        { nombre: "Transporte", texto: "Q385 de Q600", pct: "64%", color: A.s5, tinte: "var(--color-accent-2-300)", badge: "Al día", badgeFondo: "var(--color-accent-2-200)", badgeTinta: "var(--color-accent-2-800)" },
+        { nombre: "Ocio", texto: "Q295 de Q400", pct: "74%", color: A.s5, tinte: "var(--color-accent-2-200)", badge: "Ojo", badgeFondo: "var(--color-accent-200)", badgeTinta: "var(--color-accent-800)" },
+        { nombre: "Salud", texto: "Q120 de Q500", pct: "24%", color: A.n4, tinte: "var(--color-neutral-200)", badge: "Holgado", badgeFondo: "var(--color-neutral-200)", badgeTinta: "var(--color-neutral-700)" },
+        { nombre: "Ahorro", texto: "Q900 de Q1,000", pct: "90%", color: "var(--color-accent-2-600)", tinte: "var(--color-accent-2-300)", badge: "Casi", badgeFondo: "var(--color-accent-2-200)", badgeTinta: "var(--color-accent-2-800)" },
+      ],
+      ultimos: [
+        mv("Súper La Torre", "Comida · Tarjeta BAC", "−Q412.50", "SL", false),
+        mv("Sueldo julio", "Salario · Banrural", "+Q8,500.00", "SJ", true, "var(--color-accent-2-200)", "var(--color-accent-2-800)"),
+        mv("Uber al trabajo", "Transporte · Efectivo", "−Q38.00", "UB", false, "var(--color-neutral-200)", "var(--color-neutral-700)"),
+        mv("Café El Injerto", "Comida · Tarjeta BAC", "−Q65.00", "CE", false),
+      ],
+      hoy: [
+        mv("Súper La Torre", "Comida · Tarjeta BAC", "−Q412.50", "SL", false),
+        mv("Panadería San Martín", "Comida · Efectivo", "−Q38.00", "PS", false),
+        mv("Parqueo Zona 10", "Transporte · Efectivo", "−Q15.00", "PZ", false),
+      ],
+      grupo26: [
+        mv("Súper La Torre", "Comida · Tarjeta BAC", "−Q412.50", "SL", false),
+        mv("Panadería San Martín", "Comida · Efectivo", "−Q38.00", "PS", false),
+      ],
+      grupo25: [
+        mv("Sueldo julio", "Salario · Banrural", "+Q8,500.00", "SJ", true, "var(--color-accent-2-200)", "var(--color-accent-2-800)"),
+        mv("Uber al trabajo", "Transporte · Efectivo", "−Q38.00", "UB", false, "var(--color-neutral-200)", "var(--color-neutral-700)"),
+      ],
+      chipsCategoria: [
+        { nombre: "Comida", fondo: "var(--color-accent)", tinta: "var(--color-bg)", borde: "var(--color-accent)" },
+        { nombre: "Transporte", fondo: "var(--color-neutral-100)", tinta: "var(--color-text)", borde: "var(--color-divider)" },
+        { nombre: "Servicios", fondo: "var(--color-neutral-100)", tinta: "var(--color-text)", borde: "var(--color-divider)" },
+        { nombre: "Salud", fondo: "var(--color-neutral-100)", tinta: "var(--color-text)", borde: "var(--color-divider)" },
+        { nombre: "Ocio", fondo: "var(--color-neutral-100)", tinta: "var(--color-text)", borde: "var(--color-divider)" },
+        { nombre: "Ahorro", fondo: "var(--color-neutral-100)", tinta: "var(--color-text)", borde: "var(--color-divider)" },
+        { nombre: "Otra…", fondo: "transparent", tinta: "var(--color-neutral-700)", borde: "var(--color-neutral-400)" },
+      ],
+      cuentas: [
+        { nombre: "Tarjeta BAC", saldo: "Termina en 4821", tinte: "var(--color-accent-300)", borde: "var(--color-accent)", radioBorde: "var(--color-accent)", radioFondo: "var(--color-accent)" },
+        { nombre: "Banrural", saldo: "Q12,410.30 disponible", tinte: "var(--color-accent-2-300)", borde: "var(--color-divider)", radioBorde: "var(--color-neutral-400)", radioFondo: "transparent" },
+        { nombre: "Efectivo", saldo: "Q640.00 en la cartera", tinte: "var(--color-neutral-300)", borde: "var(--color-divider)", radioBorde: "var(--color-neutral-400)", radioFondo: "transparent" },
+      ],
+      cuentasAjustes: [
+        { nombre: "Banrural", tipo: "Cuenta de ahorro", saldo: "Q12,410.30", tinte: "var(--color-accent-2-300)" },
+        { nombre: "Tarjeta BAC", tipo: "Crédito · corte el 5", saldo: "−Q1,845.90", tinte: "var(--color-accent-300)" },
+        { nombre: "Efectivo", tipo: "Cartera", saldo: "Q640.00", tinte: "var(--color-neutral-300)" },
+      ],
+      filtros: [
+        { nombre: "Todo", fondo: "var(--color-accent)", tinta: "var(--color-bg)", borde: "var(--color-accent)" },
+        { nombre: "Gastos", fondo: "var(--color-neutral-100)", tinta: "var(--color-text)", borde: "var(--color-divider)" },
+        { nombre: "Ingresos", fondo: "var(--color-neutral-100)", tinta: "var(--color-text)", borde: "var(--color-divider)" },
+        { nombre: "Comida", fondo: "var(--color-accent-200)", tinta: "var(--color-accent-800)", borde: "var(--color-accent-300)" },
+        { nombre: "Tarjeta BAC", fondo: "var(--color-neutral-100)", tinta: "var(--color-text)", borde: "var(--color-divider)" },
+        { nombre: "Julio", fondo: "var(--color-neutral-100)", tinta: "var(--color-text)", borde: "var(--color-divider)" },
+      ],
+      categoriasReporte: [
+        { nombre: "Comida", monto: "Q1,240", pct: "33%", color: A.c5 },
+        { nombre: "Servicios", monto: "Q705", pct: "19%", color: A.c7 },
+        { nombre: "Transporte", monto: "Q385", pct: "10%", color: A.s5 },
+        { nombre: "Ocio", monto: "Q295", pct: "8%", color: A.s3 },
+        { nombre: "Salud", monto: "Q120", pct: "3%", color: A.n4 },
+        { nombre: "Otros", monto: "Q1,001", pct: "27%", color: A.a2 },
+      ],
+      semanas: [
+        { nombre: "S1", monto: "Q820", altura: "48%", color: "var(--color-accent-300)" },
+        { nombre: "S2", monto: "Q1,105", altura: "66%", color: "var(--color-accent-400)" },
+        { nombre: "S3", monto: "Q968", altura: "58%", color: "var(--color-accent-500)" },
+        { nombre: "S4", monto: "Q853", altura: "51%", color: "var(--color-accent-600)" },
+      ],
+      incluye: [
+        { nombre: "Movimientos", detalle: "8 filas" },
+        { nombre: "Resumen del mes", detalle: "Hoja aparte" },
+        { nombre: "Presupuestos", detalle: "Hoja aparte" },
+        { nombre: "Cuenta y método de pago", detalle: "Columna" },
+      ],
+      historial: [
+        { nombre: "Finanzas-junio-2026.xlsx", meta: "1 de julio · 24 KB" },
+        { nombre: "Finanzas-mayo-2026.xlsx", meta: "1 de junio · 22 KB" },
+        { nombre: "Finanzas-abril-2026.xlsx", meta: "1 de mayo · 21 KB" },
+      ],
+    };
+  }
+}
+</script>
+
+
+</body></html>
