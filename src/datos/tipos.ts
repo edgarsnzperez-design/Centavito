@@ -32,11 +32,14 @@ export interface Perfil {
   id: string;
   nombre: string;
   correo: string;
+  telefono: string | null;
   moneda: string;
   recordatorio_hora: string | null;
   export_auto: boolean;
   export_formato: FormatoExport;
   export_centavos: boolean;
+  /** false hasta que el asistente inicial recoge nombre, correo y teléfono. */
+  onboarding_completo: boolean;
   creado_en: string;
   actualizado_en: string;
   pendiente: Pendiente;

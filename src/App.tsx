@@ -1,8 +1,11 @@
 import { lazy, Suspense } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { BarraPestanas } from './componentes/BarraPestanas';
+import { obtenerPerfil } from './datos/repos';
 import { useSesion } from './estado/sesion';
 import { Ajustes } from './pantallas/Ajustes';
+import { AsistenteInicial } from './pantallas/AsistenteInicial';
 import { Entrar } from './pantallas/Entrar';
 import {
   FormularioCategoria,
@@ -31,12 +34,22 @@ const HOJAS = ['/nuevo', '/movimiento/', '/cuentas/', '/categorias', '/perfil'];
 export function App() {
   const { userId, cargando } = useSesion();
   const { pathname } = useLocation();
+  const perfil = useLiveQuery(() => (userId ? obtenerPerfil(userId) : undefined), [userId]);
 
   if (cargando) return <Cargando />;
   if (userId === null) {
     return (
       <div className="app">
         <Entrar />
+      </div>
+    );
+  }
+
+  if (!perfil) return <Cargando />;
+  if (!perfil.onboarding_completo) {
+    return (
+      <div className="app">
+        <AsistenteInicial />
       </div>
     );
   }
