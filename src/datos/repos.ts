@@ -29,17 +29,20 @@ export async function crearPerfil(datos: {
   id: string;
   nombre: string;
   correo: string;
+  telefono?: string | null;
 }): Promise<Perfil> {
   const instante = ahora();
   const perfil: Perfil = {
     id: datos.id,
     nombre: datos.nombre,
     correo: datos.correo,
+    telefono: datos.telefono ?? null,
     moneda: 'GTQ',
     recordatorio_hora: null,
     export_auto: false,
     export_formato: 'xlsx',
     export_centavos: true,
+    onboarding_completo: false,
     creado_en: instante,
     actualizado_en: instante,
     pendiente: 1,

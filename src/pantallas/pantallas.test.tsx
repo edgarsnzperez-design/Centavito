@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 import 'fake-indexeddb/auto';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactElement } from 'react';
 import { vaciarBase } from '../datos/db';
 import { cargarDatosDeEjemplo, sembrarCuentaNueva } from '../datos/semilla';
-import { crearPerfil } from '../datos/repos';
+import { crearPerfil, obtenerPerfil } from '../datos/repos';
 import { Ajustes } from './Ajustes';
+import { AsistenteInicial } from './AsistenteInicial';
 import { Inicio } from './Inicio';
 import { Movimientos } from './Movimientos';
 import { NuevoMovimiento } from './NuevoMovimiento';
@@ -192,5 +193,36 @@ describe('formularios', () => {
     await waitFor(() =>
       expect((screen.getByLabelText('Cómo te llamamos') as HTMLInputElement).value).toBe('Ana'),
     );
+  });
+});
+
+describe('asistente inicial', () => {
+  it('deshabilita el botón si el nombre queda vacío', async () => {
+    montar(<AsistenteInicial />);
+    const nombre = screen.getByLabelText('Nombre') as HTMLInputElement;
+    await waitFor(() => expect(nombre.value).toBe('Ana')); // llega precargado del perfil
+
+    const boton = screen.getByText('Empezar') as HTMLButtonElement;
+    expect(boton.disabled).toBe(false);
+
+    fireEvent.change(nombre, { target: { value: '' } });
+    expect(boton.disabled).toBe(true);
+  });
+
+  it('guarda nombre, correo y teléfono y marca el onboarding completo', async () => {
+    montar(<AsistenteInicial />);
+    const nombre = screen.getByLabelText('Nombre') as HTMLInputElement;
+    await waitFor(() => expect(nombre.value).toBe('Ana'));
+
+    fireEvent.change(screen.getByLabelText('Teléfono (opcional)'), {
+      target: { value: '55551234' },
+    });
+    fireEvent.click(screen.getByText('Empezar'));
+
+    await waitFor(async () => {
+      const perfil = await obtenerPerfil(USUARIO);
+      expect(perfil?.onboarding_completo).toBe(true);
+      expect(perfil?.telefono).toBe('55551234');
+    });
   });
 });
