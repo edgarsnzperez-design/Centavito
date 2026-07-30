@@ -27,7 +27,7 @@ import {
   texto,
   tipoDe,
   type FilaConNombre,
-} from '../src/atajos/entrada';
+} from '../src/atajos/entrada.js';
 
 const URL_SUPABASE = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
 const LLAVE_SERVICIO = process.env.SUPABASE_SERVICE_ROLE_KEY;
