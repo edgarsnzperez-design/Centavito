@@ -45,7 +45,7 @@ async function cargarHandler(env: Record<string, string | undefined>) {
     vi.stubEnv(clave, valor ?? '');
   }
   const modulo = await import('../../api/atajo');
-  return modulo.default;
+  return modulo.handler;
 }
 
 function peticion(metodo: string, cuerpo?: unknown): Request {

@@ -66,7 +66,14 @@ export async function POST(peticion: Request): Promise<Response> {
   return handler(peticion);
 }
 
-export default async function handler(peticion: Request): Promise<Response> {
+/**
+ * Sin `export default`: cuando conviven un default y exports nombrados,
+ * Vercel prefiere el default y lo invoca con la firma vieja `(req, res)`, que
+ * rompe `new URL(peticion.url)` porque ahí `peticion.url` es solo la ruta.
+ * GET/POST son el único punto de entrada; esto se exporta con nombre para
+ * que las pruebas puedan llamarlo directo con un Request de verdad.
+ */
+export async function handler(peticion: Request): Promise<Response> {
   if (!URL_SUPABASE || !LLAVE_SERVICIO) {
     return json(500, {
       ok: false,
