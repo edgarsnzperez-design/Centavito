@@ -481,16 +481,21 @@ export function FormularioPerfil() {
   const cuentas = useCuentas();
 
   const [nombre, setNombre] = useState('');
+  const [telefono, setTelefono] = useState('');
   const [cargado, setCargado] = useState(false);
 
   useEffect(() => {
     if (!perfil || cargado) return;
     setNombre(perfil.nombre);
+    setTelefono(perfil.telefono ?? '');
     setCargado(true);
   }, [perfil, cargado]);
 
   const guardar = async () => {
-    await actualizarPerfil(userId, { nombre: nombre.trim() || 'Tú' });
+    await actualizarPerfil(userId, {
+      nombre: nombre.trim() || 'Tú',
+      telefono: telefono.trim() || null,
+    });
     navegar('/ajustes');
   };
 
@@ -510,6 +515,20 @@ export function FormularioPerfil() {
       <div style={{ fontSize: 11.5, color: 'var(--color-neutral-600)', margin: '8px 4px 0' }}>
         Es el «Hola, ___» de la pantalla de inicio.
       </div>
+
+      <label className="rotulo" htmlFor="perfil-telefono" style={{ display: 'block', margin: '18px 0 8px' }}>
+        Teléfono
+      </label>
+      <input
+        id="perfil-telefono"
+        className="campo"
+        type="tel"
+        inputMode="tel"
+        value={telefono}
+        onChange={(e) => setTelefono(e.target.value)}
+        placeholder="5555 5555"
+        autoComplete="tel"
+      />
 
       <div className="rotulo" style={{ margin: '22px 2px 10px' }}>
         Cuenta

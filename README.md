@@ -42,9 +42,10 @@ el teléfono y la computadora y que se sincronice:
 
 1. Crea un proyecto en [supabase.com](https://supabase.com) (el plan gratuito
    sobra de largo).
-2. Abre **SQL Editor → New query**, pega entero
-   `supabase/migrations/0001_esquema.sql` y ejecútalo. Crea las seis tablas,
-   los índices, las políticas de seguridad y el alta automática del perfil.
+2. Abre **SQL Editor → New query** y ejecuta, en orden, cada archivo de
+   `supabase/migrations/` (`0001_esquema.sql`, `0002_asistente_inicial.sql`,
+   …). Crean las seis tablas, los índices, las políticas de seguridad, el
+   alta automática del perfil y el teléfono que pide el asistente inicial.
 3. En **Project Settings → API** copia la *Project URL* y la clave *anon*.
 4. Copia `.env.example` a `.env.local` y pega ahí los dos valores.
 5. Reinicia `npm run dev`.
