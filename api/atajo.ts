@@ -29,8 +29,20 @@ import {
   type FilaConNombre,
 } from '../src/atajos/entrada.js';
 
-const URL_SUPABASE = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
-const LLAVE_SERVICIO = process.env.SUPABASE_SERVICE_ROLE_KEY;
+/**
+ * Las variables de entorno a veces llegan con un BOM al frente (queda pegado
+ * cuando se copian desde un editor que guarda en UTF-8 con marca, como el
+ * Bloc de notas de Windows). Un header HTTP no admite ese carácter — la API
+ * de Headers lo rechaza con un error de ByteString bien distinto al del
+ * problema real, así que conviene limpiarlo aquí antes de que llegue tan lejos.
+ */
+function limpiarEnv(valor: string | undefined): string | undefined {
+  const limpio = valor?.replace(/^﻿/, '').trim();
+  return limpio || undefined;
+}
+
+const URL_SUPABASE = limpiarEnv(process.env.SUPABASE_URL) ?? limpiarEnv(process.env.VITE_SUPABASE_URL);
+const LLAVE_SERVICIO = limpiarEnv(process.env.SUPABASE_SERVICE_ROLE_KEY);
 
 /**
  * Tope de peticiones por llave. Generoso a propósito: quien registra sus
