@@ -58,6 +58,14 @@ interface Categoria extends FilaConNombre {
   tipo: string;
 }
 
+export async function GET(peticion: Request): Promise<Response> {
+  return handler(peticion);
+}
+
+export async function POST(peticion: Request): Promise<Response> {
+  return handler(peticion);
+}
+
 export default async function handler(peticion: Request): Promise<Response> {
   if (!URL_SUPABASE || !LLAVE_SERVICIO) {
     return json(500, {
