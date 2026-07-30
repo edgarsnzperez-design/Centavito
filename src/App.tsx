@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { BarraPestanas } from './componentes/BarraPestanas';
 import { useSesion } from './estado/sesion';
 import { Ajustes } from './pantallas/Ajustes';
+import { Atajos } from './pantallas/Atajos';
 import { Entrar } from './pantallas/Entrar';
 import {
   FormularioCategoria,
@@ -26,7 +27,7 @@ const Exportar = lazy(() =>
 );
 
 /** Rutas que se muestran como hoja: sin barra de pestañas debajo. */
-const HOJAS = ['/nuevo', '/movimiento/', '/cuentas/', '/categorias', '/perfil'];
+const HOJAS = ['/nuevo', '/movimiento/', '/cuentas/', '/categorias', '/perfil', '/atajos'];
 
 export function App() {
   const { userId, cargando } = useSesion();
@@ -62,6 +63,7 @@ export function App() {
         />
         <Route path="/ajustes" element={<Ajustes />} />
         <Route path="/perfil" element={<FormularioPerfil />} />
+        <Route path="/atajos" element={<Atajos />} />
         <Route path="/cuentas/:id" element={<FormularioCuenta />} />
         <Route path="/categorias" element={<ListaCategorias />} />
         <Route path="/categorias/:id" element={<FormularioCategoria />} />

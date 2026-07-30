@@ -20,7 +20,10 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
 
-    "types": ["vite/client", "vitest/globals"]
+    // «node» hace falta por api/atajo.ts, que corre del lado del servidor y
+    // usa process.env y node:crypto. Entra en el programa porque lo importa
+    // su prueba, así que el typecheck también lo cubre.
+    "types": ["vite/client", "vitest/globals", "node"]
   },
-  "include": ["src"]
+  "include": ["src", "api"]
 }

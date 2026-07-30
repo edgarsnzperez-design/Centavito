@@ -28,7 +28,7 @@ wifi.
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
-| `npm test` | 86 pruebas: dominio, base de datos, exportación y pantallas |
+| `npm test` | 116 pruebas: dominio, base de datos, exportación, atajos y pantallas |
 | `npm run typecheck` | TypeScript en modo estricto |
 | `npm run build` | Compila a `dist/` |
 | `npm run preview` | Sirve `dist/` en la red local (para probar la PWA) |
@@ -60,6 +60,86 @@ llegue el código hay que dejar `{{ .Token }}` en el cuerpo del correo.
 
 ---
 
+## El Atajo de iPhone
+
+Permite registrar un gasto desde el teléfono sin abrir la app: se dicta o se
+teclea el monto y aparece en Centavo en menos de un minuto, en todos los
+dispositivos.
+
+Atajos solo sabe hacer peticiones HTTP. No puede escribir en el IndexedDB del
+navegador ni mantener viva una sesión de Supabase (el JWT caduca en una hora),
+así que necesita un endpoint propio y una credencial larga:
+
+```
+Atajo ──POST /api/atajo──▶ Vercel ──service_role──▶ Supabase
+                                                       │
+                          Web (cualquier dispositivo) ◀─┘
+                          la bajada de src/sync ya lo recoge sola
+```
+
+**Esto exige tener Supabase conectado.** En modo local no hay servidor al que
+mandar nada, y la pantalla lo dice en vez de fingir que funciona.
+
+### Montarlo
+
+1. Ejecuta `supabase/migrations/0002_atajos.sql` y luego
+   `0003_limite_atajos.sql` en el SQL Editor.
+2. En Vercel, **Project Settings → Environment Variables**, añade
+   `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` (Project Settings → API →
+   *service_role*). Sin el prefijo `VITE_`: con él acabarían dentro del
+   JavaScript que descarga el navegador.
+3. Vuelve a desplegar y entra a **Ajustes → Atajo de iPhone → Generar una
+   llave**. La pantalla enseña el token y los pasos exactos con la URL ya
+   rellenada.
+
+### La petición
+
+```
+POST https://tu-app.vercel.app/api/atajo
+Content-Type: application/json
+
+{ "token": "…", "tipo": "gasto", "monto": "45.50",
+  "titulo": "Café", "categoria": "Comida", "cuenta": "Efectivo" }
+```
+
+Solo `token`, `tipo` y `monto` son obligatorios. `categoria` y `cuenta` se
+buscan por nombre sin distinguir acentos ni mayúsculas; si no cuadra ninguna,
+el movimiento entra igual —perder el registro por no acertar un nombre sería
+el peor resultado posible—. Sin `fecha`, hoy en Guatemala.
+
+Un `GET` con el mismo token devuelve las categorías y las cuentas, para armar
+menús de «Elegir de una lista» dentro del Atajo.
+
+### Las llaves
+
+El token son 32 bytes aleatorios generados en el navegador. Al servidor solo
+llega su SHA-256, que es lo único que se guarda: si alguien se llevara la
+tabla entera no podría reconstruir ningún token. Se enseña una sola vez y no
+hay forma de recuperarlo — se revoca y se genera otro, que para un secreto es
+la única respuesta correcta. Revocar es un borrado suave, para que quede
+constancia de si la llave llegó a usarse.
+
+### El límite de uso
+
+Cada llave admite **60 peticiones por hora y 400 al día** (ajustables con
+`ATAJO_LIMITE_HORA` y `ATAJO_LIMITE_DIA`). Quien registra sus gastos a mano no
+pasa de veinte o treinta diarios, así que el tope no estorba; lo que corta es
+que una llave filtrada llene la cuenta mientras el usuario se entera y la
+revoca. Pasado el tope se responde `429` con `Retry-After` y un mensaje que
+dice cuándo se abre la ventana.
+
+El contador vive en Postgres, no en la función: cada petición puede caer en
+una instancia distinta de Vercel, así que un contador en memoria no contaría
+nada. Resolver la llave y consumir cuota van en la misma función SQL bajo
+`for update` (`0003_limite_atajos.sql`), porque hacerlo en dos pasos dejaría
+que dos peticiones simultáneas leyeran el mismo valor y se saltaran el límite.
+
+La comprobación va **antes** de sumar. Si sumara igual, un cliente que insiste
+mantendría el contador por las nubes y el bloqueo se alargaría solo por seguir
+intentándolo.
+
+---
+
 ## Cómo está montado
 
 ```
@@ -68,6 +148,7 @@ src/
   dominio/     cálculos puros y formato — sin React, sin base de datos
   datos/       esquema Dexie, repositorios y semilla
   sync/        subida, bajada y estado de la sincronía
+  atajos/      llaves del Atajo de iPhone e interpretación de lo que manda
   supabase/    cliente (opcional: si no hay claves, la app va en local)
   componentes/ piezas compartidas
   pantallas/   una por cada pantalla del diseño

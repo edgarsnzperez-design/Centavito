@@ -17,3 +17,5 @@ Thumbs.db
 *.log
 npm-debug.log*
 tsconfig.tsbuildinfo
+
+.vercel

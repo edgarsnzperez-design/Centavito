@@ -176,6 +176,14 @@ export function Ajustes() {
           <IconoChevron tam={14} className="icono-flecha" />
         </FilaAjuste>
 
+        <FilaAjuste
+          etiqueta="Atajo de iPhone"
+          valor={esLocal ? 'necesita nube' : undefined}
+          onClick={() => navegar('/atajos')}
+        >
+          <IconoChevron tam={14} className="icono-flecha" />
+        </FilaAjuste>
+
         <FilaAjuste etiqueta="Envío mensual automático" ultima>
           <Interruptor
             activo={perfil?.export_auto ?? false}
