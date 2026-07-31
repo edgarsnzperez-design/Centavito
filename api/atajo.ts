@@ -184,7 +184,7 @@ export async function handler(peticion: Request): Promise<Response> {
     return json(400, { ok: false, error: 'El campo «tipo» tiene que ser «gasto» o «ingreso».' });
   }
 
-  const monto = montoDe(cuerpo.monto);
+  const monto = montoDe(cuerpo.monto ?? url.searchParams.get('monto'));
   if (monto === null) {
     return json(400, { ok: false, error: 'El campo «monto» no es un número válido.' });
   }
@@ -192,7 +192,7 @@ export async function handler(peticion: Request): Promise<Response> {
     return json(400, { ok: false, error: 'El monto tiene que ser mayor que cero.' });
   }
 
-  const fecha = fechaDe(cuerpo.fecha);
+  const fecha = fechaDe(cuerpo.fecha ?? url.searchParams.get('fecha'));
   if (!fecha) return json(400, { ok: false, error: 'La fecha tiene que ser AAAA-MM-DD.' });
 
   // Categoría y cuenta se buscan por nombre, que es lo único que el Atajo
@@ -204,11 +204,11 @@ export async function handler(peticion: Request): Promise<Response> {
     cuentasDe(supabase, userId),
   ]);
 
-  const categoria = buscarPorNombre(categorias, cuerpo.categoria);
-  const cuenta = buscarPorNombre(cuentas, cuerpo.cuenta) ?? cuentas[0];
+  const categoria = buscarPorNombre(categorias, cuerpo.categoria ?? url.searchParams.get('categoria'));
+  const cuenta = buscarPorNombre(cuentas, cuerpo.cuenta ?? url.searchParams.get('cuenta')) ?? cuentas[0];
 
   const titulo =
-    texto(cuerpo.titulo) || categoria?.nombre || (tipo === 'gasto' ? 'Gasto' : 'Ingreso');
+    texto(cuerpo.titulo ?? url.searchParams.get('titulo')) || categoria?.nombre || (tipo === 'gasto' ? 'Gasto' : 'Ingreso');
 
   const instante = new Date().toISOString();
   const id = crypto.randomUUID();
