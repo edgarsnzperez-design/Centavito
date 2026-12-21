@@ -1,0 +1,79 @@
+name: Widgets iOS
+
+on:
+  push:
+    branches:
+      - codex/widgets-ios
+    paths:
+      - 'ios-widgets/**'
+      - '.github/workflows/ios-widgets.yml'
+      - 'scripts/generar-icono-widgets.mjs'
+  workflow_dispatch:
+    inputs:
+      destino:
+        description: Destino de la ejecución
+        type: choice
+        options:
+          - pruebas
+          - ad-hoc
+          - testflight
+        default: pruebas
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+      - name: Generar proyecto de prueba
+        working-directory: ios-widgets
+        run: |
+          cp Config.example.xcconfig Config.local.xcconfig
+          sed -i '' 's/^CENTAVO_TEAM = .*/CENTAVO_TEAM = /' Config.local.xcconfig
+          xcodegen generate
+      - name: Probar en simulador
+        working-directory: ios-widgets
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for runtime, devices in sorted(d.items(), reverse=True) if "iOS" in runtime for x in devices if x["name"].startswith("iPhone") and x["isAvailable"]))')
+          xcodebuild -project CentavoWidgets.xcodeproj -scheme Centavo -destination "platform=iOS Simulator,id=$DEVICE" CODE_SIGNING_ALLOWED=NO test
+
+  firma:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.destino != 'pruebas' }}
+    needs: pruebas
+    runs-on: macos-26
+    env:
+      CENTAVO_TEAM: ${{ vars.CENTAVO_TEAM }}
+      CENTAVO_BUNDLE_ID: ${{ vars.CENTAVO_BUNDLE_ID }}
+      CENTAVO_APP_GROUP: ${{ vars.CENTAVO_APP_GROUP }}
+      SUPABASE_PROJECT_REF: zcoxiwqxeqfwlkqcxomz
+      SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+      MODO_FIRMA: ${{ inputs.destino }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+      - name: Firmar y exportar
+        working-directory: ios-widgets
+        env:
+          CERTIFICADO_B64: ${{ secrets.APPLE_CERTIFICADO_B64 }}
+          CERTIFICADO_PASSWORD: ${{ secrets.APPLE_CERTIFICADO_PASSWORD }}
+          PERFIL_APP_B64: ${{ secrets.APPLE_PERFIL_APP_B64 }}
+          PERFIL_WIDGET_B64: ${{ secrets.APPLE_PERFIL_WIDGET_B64 }}
+        run: bash ci/firmar.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Centavo-${{ inputs.destino }}
+          path: ios-widgets/export/*.ipa
+          if-no-files-found: error
+      - name: Enviar a TestFlight
+        if: ${{ inputs.destino == 'testflight' }}
+        working-directory: ios-widgets
+        env:
+          API_KEY_ID: ${{ vars.APPLE_API_KEY_ID }}
+          API_ISSUER_ID: ${{ vars.APPLE_API_ISSUER_ID }}
+          API_KEY_P8_B64: ${{ secrets.APPLE_API_KEY_P8_B64 }}
+        run: bash ci/testflight.sh
