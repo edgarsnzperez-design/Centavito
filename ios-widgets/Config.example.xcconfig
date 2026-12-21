@@ -1,0 +1,9 @@
+// Copiar a Config.local.xcconfig antes de ejecutar xcodegen.
+CENTAVO_TEAM = TU_TEAM_ID
+CENTAVO_BUNDLE_ID = sbs.finanzascentavo.companion
+CENTAVO_APP_GROUP = group.sbs.finanzascentavo.widgets
+SUPABASE_PROJECT_REF = zcoxiwqxeqfwlkqcxomz
+SUPABASE_ANON_KEY = TU_CLAVE_PUBLICA_ANON
+CENTAVO_SIGN_STYLE = Automatic
+CENTAVO_APP_PROFILE =
+CENTAVO_WIDGET_PROFILE =
